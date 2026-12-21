@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>catalog</title>
+  </head>
+  <body>
+    <h1>Catalog</h1>
+    <nav>
+      <a href="{% url 'catalog' %}">Каталог</a>
+      <a href="{% url 'orders' %}">Заказы</a>
+      <a href="{% url 'order_create' %}">Создать заказ</a>
+    </nav>
+  </body>
+</html>

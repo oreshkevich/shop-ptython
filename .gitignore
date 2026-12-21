@@ -1,0 +1,32 @@
+# Виртуальное окружение (у тебя оно называется env)
+env/
+venv/
+.venv/
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# База данных SQLite
+db.sqlite3
+db.sqlite3-journal
+
+# Загружаемые пользователями медиафайлы (из-за ImageField)
+media/
+images/
+
+# Статические файлы (если будешь запускать collectstatic)
+staticfiles/
+
+# Переменные окружения и секреты (на будущее)
+.env
+.env.*
+
+# Настройки VS Code
+.vscode/
+
+# Системные файлы Windows / macOS
+Thumbs.db
+desktop.ini
+.DS_Store
