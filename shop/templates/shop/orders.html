@@ -1,11 +1,484 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>orders</title>
+    <meta name="theme-color" content="#f7f6f2" />
+    <title>Мои заказы — good.things</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #20231f;
+        --muted: #777a72;
+        --paper: #f7f6f2;
+        --card: #fff;
+        --green: #355b46;
+        --green-dark: #294536;
+        --line: #e8e7e0;
+        --accent: #e8a47a;
+        --soft-green: #edf2ec;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page-shell {
+        width: min(1180px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      .site-header {
+        display: flex;
+        min-height: 84px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: -1.2px;
+      }
+
+      .brand-mark {
+        color: var(--green);
+      }
+
+      .main-nav {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        color: #555950;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .main-nav a {
+        transition: color 160ms ease;
+      }
+
+      .main-nav a:hover,
+      .main-nav a[aria-current="page"] {
+        color: var(--green);
+      }
+
+      .nav-cta,
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: var(--green);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        transition:
+          background 160ms ease,
+          transform 160ms ease;
+      }
+
+      .nav-cta {
+        padding: 12px 19px;
+      }
+
+      .nav-cta:hover,
+      .button:hover {
+        transform: translateY(-1px);
+        background: var(--green-dark);
+      }
+
+      .orders-section {
+        min-height: calc(100vh - 180px);
+        padding: 54px 0 80px;
+      }
+
+      .orders-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+
+      .eyebrow {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      .orders-heading h1 {
+        margin: 0;
+        font-size: clamp(36px, 5vw, 52px);
+        letter-spacing: -2.5px;
+        line-height: 1;
+      }
+
+      .orders-count {
+        flex: 0 0 auto;
+        margin-bottom: 3px;
+        padding: 9px 13px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .orders-list {
+        display: grid;
+        gap: 16px;
+      }
+
+      .order-card {
+        display: grid;
+        grid-template-columns: 132px minmax(0, 1.4fr) minmax(220px, 1fr) auto;
+        align-items: center;
+        gap: 24px;
+        min-height: 138px;
+        padding: 18px 20px 18px 18px;
+        border: 1px solid rgba(32, 35, 31, 0.06);
+        border-radius: 20px;
+        background: var(--card);
+        transition:
+          box-shadow 180ms ease,
+          transform 180ms ease;
+      }
+
+      .order-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 34px rgba(32, 35, 31, 0.08);
+      }
+
+      .order-image {
+        display: grid;
+        width: 132px;
+        height: 102px;
+        place-items: center;
+        overflow: hidden;
+        border-radius: 14px;
+        background: #efeee9;
+      }
+
+      .order-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .image-placeholder {
+        color: #9c9e96;
+        font-size: 12px;
+      }
+
+      .order-number {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.7px;
+        text-transform: uppercase;
+      }
+
+      .order-number::before {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        content: "";
+      }
+
+      .order-name {
+        margin: 0;
+        overflow: hidden;
+        font-size: 20px;
+        letter-spacing: -0.5px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .order-address {
+        min-width: 0;
+      }
+
+      .detail-label {
+        display: block;
+        margin-bottom: 7px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .address-text {
+        display: -webkit-box;
+        overflow: hidden;
+        color: #555950;
+        font-size: 14px;
+        line-height: 1.45;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+      }
+
+      .order-date {
+        min-width: 138px;
+        text-align: right;
+      }
+
+      .date-value {
+        display: block;
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 750;
+        white-space: nowrap;
+      }
+
+      .empty-state {
+        display: grid;
+        min-height: 360px;
+        place-items: center;
+        border: 1px dashed #d8d8cf;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.38);
+        text-align: center;
+      }
+
+      .empty-content {
+        max-width: 360px;
+        padding: 42px 24px;
+      }
+
+      .empty-icon {
+        display: grid;
+        width: 72px;
+        height: 72px;
+        margin: 0 auto 20px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--soft-green);
+        color: var(--green);
+        font-size: 28px;
+      }
+
+      .empty-content h2 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        letter-spacing: -1px;
+      }
+
+      .empty-content p {
+        margin: 0 0 22px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .button {
+        min-height: 46px;
+        padding: 0 20px;
+      }
+
+      .site-footer {
+        padding: 24px 0 30px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+      }
+
+      @media (max-width: 800px) {
+        .order-card {
+          grid-template-columns: 112px minmax(0, 1fr) auto;
+          gap: 18px;
+        }
+
+        .order-image {
+          width: 112px;
+          height: 94px;
+        }
+
+        .order-address {
+          grid-column: 2 / -1;
+          grid-row: 2;
+        }
+
+        .order-date {
+          grid-column: 3;
+          grid-row: 1;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .page-shell {
+          width: min(100% - 32px, 440px);
+        }
+
+        .site-header {
+          min-height: 72px;
+        }
+
+        .main-nav {
+          gap: 16px;
+          font-size: 13px;
+        }
+
+        .main-nav .nav-cta {
+          display: none;
+        }
+
+        .orders-section {
+          padding-top: 38px;
+        }
+
+        .orders-heading {
+          align-items: center;
+        }
+
+        .orders-heading h1 {
+          font-size: 38px;
+          letter-spacing: -2px;
+        }
+
+        .order-card {
+          grid-template-columns: 88px minmax(0, 1fr);
+          gap: 14px;
+          padding: 14px;
+        }
+
+        .order-image {
+          width: 88px;
+          height: 88px;
+        }
+
+        .order-name {
+          font-size: 17px;
+          white-space: normal;
+        }
+
+        .order-address {
+          grid-column: 1 / -1;
+          grid-row: 2;
+          padding-top: 12px;
+          border-top: 1px solid var(--line);
+        }
+
+        .order-date {
+          grid-column: 1 / -1;
+          grid-row: 3;
+          min-width: 0;
+          text-align: left;
+        }
+
+        .detail-label {
+          display: inline;
+          margin-right: 8px;
+        }
+      }
+    </style>
   </head>
   <body>
-    <h1>Orders</h1>
+    <header class="page-shell site-header">
+      <a class="brand" href="{% url 'catalog' %}" aria-label="На главную">
+        good<span class="brand-mark">.</span>things
+      </a>
+      <nav class="main-nav" aria-label="Главная навигация">
+        <a href="{% url 'catalog' %}">Каталог</a>
+        <a href="{% url 'orders' %}" aria-current="page">Заказы</a>
+        <a class="nav-cta" href="{% url 'order_create' %}">Оформить заказ</a>
+      </nav>
+    </header>
+
+    <main class="page-shell orders-section">
+      <div class="orders-heading">
+        <div>
+          <span class="eyebrow">История покупок</span>
+          <h1>Мои заказы</h1>
+        </div>
+        {% if orders %}
+        <span class="orders-count">Всего: {{ orders|length }}</span>
+        {% endif %}
+      </div>
+
+      <div class="orders-list">
+        {% for order in orders %}
+        <article class="order-card">
+          <div class="order-image">
+            {% if order.product and order.product.image %}
+            <img
+              src="{{ order.product.image.url }}"
+              alt="{{ order.product.name }}"
+            />
+            {% else %}
+            <span class="image-placeholder">Нет фото</span>
+            {% endif %}
+          </div>
+
+          <div>
+            <span class="order-number">Заказ №{{ order.id }}</span>
+            <h2 class="order-name">
+              {% if order.product %}
+              {{ order.product.name }}
+              {% else %}
+              Товар удалён
+              {% endif %}
+            </h2>
+          </div>
+
+          <div class="order-address">
+            <span class="detail-label">Адрес доставки</span>
+            <span class="address-text">{{ order.delivery_address }}</span>
+          </div>
+
+          <div class="order-date">
+            <span class="detail-label">Оформлен</span>
+            <time class="date-value" datetime="{{ order.created_at|date:'c' }}">
+              {{ order.created_at|date:"d.m.Y" }}
+            </time>
+          </div>
+        </article>
+        {% empty %}
+        <section class="empty-state">
+          <div class="empty-content">
+            <div class="empty-icon" aria-hidden="true">✓</div>
+            <h2>Заказов пока нет</h2>
+            <p>Выберите понравившийся товар в каталоге и оформите первый заказ.</p>
+            <a class="button" href="{% url 'catalog' %}">Перейти в каталог</a>
+          </div>
+        </section>
+        {% endfor %}
+      </div>
+    </main>
+
+    <footer class="page-shell site-footer">
+      good.things — простые радости каждый день
+    </footer>
   </body>
 </html>
